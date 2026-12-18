@@ -41,7 +41,7 @@ async function main() {
   const vistos = new Map();
 
   if (!APP_ID || !SECRET) {
-    console.log("Sem SHOPEE_APP_ID/SHOPEE_SECRET: pulando Shopee, usando só Mercado Livre.");
+    console.log("Sem SHOPEE_APP_ID/SHOPEE_SECRET: pulando a busca automática, usando só os produtos da planilha.");
   } else {
     for (const [cat, buscas] of Object.entries(cfg.categorias)) {
       for (const keyword of buscas) {
@@ -82,9 +82,11 @@ async function main() {
   });
   for (const id of Object.keys(hist)) if (!vistos.has(id)) { delete hist[id]; delete primeiro[id]; }
 
-  // relâmpago: os 3 maiores descontos com boa nota
-  ofertas.filter(o => o.nota >= 4.5).sort((a, b) => (b.de - b.preco) / b.de - (a.de - a.preco) / a.de)
-    .slice(0, 3).forEach(o => { o.relampago = true; o.estoque = 50 + Math.floor(Math.random() * 45); });
+  // destaques do dia: maiores descontos com boa nota, completando com os mais vendidos
+  const desc = o => o.de > o.preco ? (o.de - o.preco) / o.de : 0;
+  const dest = ofertas.filter(o => o.nota >= 4.5 && desc(o) > 0).sort((a, b) => desc(b) - desc(a)).slice(0, 3);
+  for (const o of [...ofertas].sort((a, b) => (b.vendidos || 0) - (a.vendidos || 0))) if (dest.length < 3 && !dest.includes(o)) dest.push(o);
+  dest.forEach(o => { o.relampago = true; });
 
   if (!ofertas.length) { console.log("Nenhuma oferta nova; mantendo o arquivo atual."); return; }
   await writeFile("ofertas.json", JSON.stringify({ atualizado: new Date().toISOString(), ofertas }, null, 1));

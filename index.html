@@ -22,6 +22,7 @@
 --ring:conic-gradient(from 200deg,#ffd23f,#ff7a45,#d81b55,#8e2de2,#ffd23f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
@@ -84,6 +85,8 @@ select.chip{appearance:none;padding-right:14px}
 .media{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .media svg{width:46%;height:46%;filter:drop-shadow(0 12px 18px #0003)}
 .media img{width:100%;height:100%;object-fit:cover;background:#fff}
+.media.noimg{aspect-ratio:2/1}.media.noimg svg{height:62%}
+.feed.grid .media.noimg{aspect-ratio:1}
 .off{position:absolute;top:14px;left:14px;background:var(--sun);color:#1d0f24;font:800 20px Outfit,sans-serif;border-radius:10px;padding:4px 10px;box-shadow:0 4px 14px #0003}
 .lowtag{position:absolute;bottom:14px;left:14px;background:#0b8a4c;color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px}
 .acts{display:flex;align-items:center;gap:2px;padding:6px 8px 0}
@@ -181,7 +184,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}footer nav a{padding:6px 0;c
       <input id="q" type="search" placeholder="Buscar fone, air fryer, tênis..." aria-label="Buscar ofertas">
     </form>
     <div class="hicons">
-      <button type="button" data-go="relampago" aria-label="Ofertas relâmpago"><svg viewBox="0 0 24 24" class="i"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+      <button type="button" data-go="relampago" aria-label="Destaques do dia"><svg viewBox="0 0 24 24" class="i"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
       <button type="button" data-go="cupons" aria-label="Cupons"><svg viewBox="0 0 24 24" class="i"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 2"/></svg></button>
       <button type="button" data-go="favoritos" aria-label="Salvos"><svg viewBox="0 0 24 24" class="i"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="badge favN"></span></button>
     </div>
@@ -222,12 +225,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}footer nav a{padding:6px 0;c
     <div class="box">
       <div class="me">
         <div class="av"><span>A24</span></div>
-        <div><b style="font:800 19px Outfit,sans-serif">Achados 24h</b><div class="stats"><span><b id="nOf">0</b> ofertas hoje</span><span><b id="nCup">0</b> cupons</span></div></div>
+        <div><b style="font:800 19px Outfit,sans-serif">Achados 24h</b><div class="stats"><span><b id="nOf">0</b> ofertas</span><span id="sCup"><b id="nCup">0</b> cupons</span></div></div>
       </div>
       <p style="margin:10px 0 0;font-size:14px">Garimpamos promoções da Shopee e do Mercado Livre o dia todo e mostramos o histórico de preço pra você fugir de desconto falso.</p>
     </div>
     <div class="box flash" id="relampago">
-      <h2>Relâmpago <span class="clock" aria-label="Tempo restante"><span class="hh">00</span><span class="mm">00</span><span class="ss">00</span></span></h2>
+      <h2>Destaques do dia <span class="clock" aria-label="Renova em"><span class="hh">00</span><span class="mm">00</span><span class="ss">00</span></span></h2>
       <div class="flashL"></div>
     </div>
     <div class="box" id="cupons">
@@ -255,7 +258,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}footer nav a{padding:6px 0;c
 <nav class="tabbar" aria-label="Navegação">
   <button type="button" class="on" data-go="inicio"><svg viewBox="0 0 24 24" class="i"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button type="button" data-go="buscar"><svg viewBox="0 0 24 24" class="i"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</button>
-  <button type="button" data-go="relampago"><svg viewBox="0 0 24 24" class="i"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Relâmpago</button>
+  <button type="button" data-go="relampago"><svg viewBox="0 0 24 24" class="i"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Destaques</button>
   <button type="button" data-go="cupons"><svg viewBox="0 0 24 24" class="i"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg>Cupons</button>
   <button type="button" data-go="favoritos"><svg viewBox="0 0 24 24" class="i"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvos<span class="badge favN"></span></button>
 </nav>
@@ -297,11 +300,9 @@ let OFERTAS = [
  {id:16, nome:"Perfume importado feminino 100 ml", cat:"beleza", loja:"ml", preco:249, de:429, nota:4.9, vendidos:2900, link:"#", hist:[359,349,339,319,299,279,259,249]}
 ];
 
-const CUPONS = [
- {loja:"Shopee", valor:"R$ 20 OFF", regra:"Em compras acima de R$ 99", codigo:"ACHADOS20", validade:"Válido até domingo"},
- {loja:"Mercado Livre", valor:"15% OFF", regra:"Em eletrônicos selecionados, até R$ 60", codigo:"TECH15", validade:"Válido por 3 dias"},
- {loja:"Shopee", valor:"Frete grátis", regra:"Sem valor mínimo, em lojas participantes", codigo:"FRETE24", validade:"Válido hoje"}
-];
+/* Cupons reais que você quiser divulgar. Exemplo:
+ {loja:"Shopee", valor:"R$ 20 OFF", regra:"Em compras acima de R$ 99", codigo:"CODIGO", validade:"Válido até domingo"} */
+const CUPONS = [];
 
 /* Links das suas redes */
 const REDES = {whatsapp:"#", telegram:"#", instagram:"#"};
@@ -312,7 +313,8 @@ const CATS = [
  {id:"casa", nome:"Casa", cor:"#e8590c"},
  {id:"moda", nome:"Moda", cor:"#ae3ec9"},
  {id:"beleza", nome:"Beleza", cor:"#d6336c"},
- {id:"esporte", nome:"Esporte", cor:"#0c8599"}
+ {id:"esporte", nome:"Esporte", cor:"#0c8599"},
+ {id:"auto", nome:"Carro e moto", cor:"#495057"}
 ];
 const LOJA = {shopee:{nome:"Shopee", cor:"#ee4d2d"}, ml:{nome:"Mercado Livre", cor:"#e6b800"}};
 
@@ -323,6 +325,7 @@ const ICON = {
  casa:'<svg viewBox="0 0 64 64"><rect x="12" y="14" width="40" height="42" rx="10" fill="#fff"/><rect x="18" y="22" width="28" height="16" rx="4" fill="#ffe8cc"/><circle cx="32" cy="47" r="4" fill="#e8590c"/><rect x="26" y="8" width="12" height="6" rx="2" fill="#fff"/></svg>',
  moda:'<svg viewBox="0 0 64 64"><path d="M6 44c10 0 18-6 24-16l8 4c4 6 12 8 20 8v10H6z" fill="#fff"/><path d="M6 50h52v4H6z" fill="#f3d9fa"/><path d="M30 28l8 4" stroke="#ae3ec9" stroke-width="3"/></svg>',
  beleza:'<svg viewBox="0 0 64 64"><rect x="22" y="22" width="20" height="34" rx="5" fill="#fff"/><rect x="27" y="10" width="10" height="12" rx="2" fill="#fff"/><rect x="26" y="32" width="12" height="12" rx="2" fill="#ffdeeb"/><path d="M22 27h20" stroke="#0002" stroke-width="2"/></svg>',
+ auto:'<svg viewBox="0 0 64 64"><path d="M10 38l5-13a6 6 0 0 1 6-4h22a6 6 0 0 1 6 4l5 13v10H10z" fill="#fff"/><path d="M18 25h28l3 10H15z" fill="#dee2e6"/><circle cx="20" cy="48" r="6" fill="#212529"/><circle cx="44" cy="48" r="6" fill="#212529"/></svg>',
  esporte:'<svg viewBox="0 0 64 64"><rect x="6" y="24" width="8" height="16" rx="2" fill="#fff"/><rect x="50" y="24" width="8" height="16" rx="2" fill="#fff"/><rect x="14" y="20" width="6" height="24" rx="2" fill="#fff"/><rect x="44" y="20" width="6" height="24" rx="2" fill="#fff"/><rect x="20" y="29" width="24" height="6" fill="#c5f6fa"/></svg>'
 };
 
@@ -369,7 +372,7 @@ function post(o){
   const wpp = "https://wa.me/?text=" + encodeURIComponent(`${o.nome} por ${brl(o.preco)} ${safeUrl(o.link)}`);
   return `<article class="post">
     <div class="ph"><div class="av"><span>A24</span></div><div><b>Achados 24h</b><small>${esc(cat?.nome||"")}${quando(o) ? " · "+quando(o) : ""}</small></div><span class="tag" style="background:${lj.cor}">${lj.nome}</span></div>
-    <a class="media" href="${link}" target="_blank" rel="noopener sponsored nofollow" style="background:${corCat(o.cat)}">${pic(o)}${p ? `<span class="off">-${p}%</span>` : ""}${menor ? '<span class="lowtag">Menor preço em 30 dias</span>' : ""}<span class="gp">${brl(o.preco)}</span></a>
+    <a class="media${o.img ? "" : " noimg"}" href="${link}" target="_blank" rel="noopener sponsored nofollow" style="background:${corCat(o.cat)}">${pic(o)}${p ? `<span class="off">-${p}%</span>` : ""}${menor ? '<span class="lowtag">Menor preço em 30 dias</span>' : ""}<span class="gp">${brl(o.preco)}</span></a>
     <div class="acts">
       <button type="button" data-fav="${id}" aria-pressed="${fav.has(String(o.id))}" aria-label="Curtir e salvar">${I.heart}</button>
       <a href="${esc(wpp)}" target="_blank" rel="noopener" aria-label="Mandar no WhatsApp">${I.wpp}</a>
@@ -377,7 +380,7 @@ function post(o){
       <a class="save" href="${link}" target="_blank" rel="noopener sponsored nofollow" aria-label="Ir para a loja">${I.bag}</a>
     </div>
     <div class="pb">
-      <span class="social">${kfmt(o.vendidos)} vendidos${o.nota ? " · ★ "+o.nota.toLocaleString("pt-BR") : ""}</span>
+      <span class="social">${o.vendidosTxt ? esc(o.vendidosTxt) : kfmt(o.vendidos)} vendidos${o.nota ? " · ★ "+o.nota.toLocaleString("pt-BR") : ""}</span>
       <p class="cap" style="margin:0"><b>achados24h</b>${esc(o.nome)}</p>
       <div class="prices"><span class="price">${brl(o.preco)}</span>${p ? `<span class="old">${brl(o.de)}</span><span class="save-v">economize ${brl(o.de-o.preco)}</span>` : ""}</div>
       ${o.hist.length > 1 ? `<div class="hist"><span>Preço nos últimos dias</span>${spark(o.hist)}</div>` : ""}
@@ -405,7 +408,7 @@ function render(){
 }
 
 const flashHTML = () => OFERTAS.filter(o=>o.relampago).slice(0,3).map(o =>
-  `<a class="fl" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored nofollow"><span class="th" style="background:${corCat(o.cat)}">${pic(o)}</span><div><strong>${brl(o.preco)}</strong>${esc(o.nome)}<div class="meter" aria-label="${o.estoque|0}% vendido"><i style="width:${o.estoque|0}%"></i></div></div></a>`).join("") || '<p style="margin:0;font-size:14px">Novas ofertas relâmpago em breve.</p>';
+  `<a class="fl" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored nofollow"><span class="th" style="background:${corCat(o.cat)}">${pic(o)}</span><div><strong>${brl(o.preco)}</strong>${esc(o.nome)}</div></a>`).join("") || '<p style="margin:0;font-size:14px">Novos destaques em breve.</p>';
 const cupHTML = () => CUPONS.map(c =>
   `<div class="coupon"><small>${esc(c.loja)}</small><b>${esc(c.valor)}</b><span style="font-size:14px">${esc(c.regra)}</span><small>${esc(c.validade)}</small><div class="code"><span>${esc(c.codigo)}</span><button type="button" data-copy="${esc(c.codigo)}">Copiar</button></div></div>`).join("");
 
@@ -413,14 +416,16 @@ function lateral(){
   all(".flashL").forEach(e => e.innerHTML = flashHTML());
   all(".cupL").forEach(e => e.innerHTML = cupHTML());
   $("nOf").textContent = OFERTAS.length; $("nCup").textContent = CUPONS.length;
+  const semCup = !CUPONS.length;
+  all('#cupons,#sCup,[data-go="cupons"]').forEach(e => e.hidden = semCup);
 }
 
 $("stories").innerHTML = CATS.map(c =>
   `<button type="button" class="story" data-c="${c.id}" aria-pressed="${c.id==="todas"}"><span class="r"><span style="background:${c.cor}">${ICON[c.id]}</span></span><small>${c.nome}</small></button>`).join("");
 
-all(".lnkWpp").forEach(a => a.href = safeUrl(REDES.whatsapp));
-all(".lnkTg").forEach(a => a.href = safeUrl(REDES.telegram));
-all(".lnkIg").forEach(a => a.href = safeUrl(REDES.instagram));
+const redes = {lnkWpp:REDES.whatsapp, lnkTg:REDES.telegram, lnkIg:REDES.instagram};
+for (const [k,u] of Object.entries(redes)) all("."+k).forEach(a => { if (safeUrl(u)==="#") a.hidden = true; else a.href = u; });
+if (Object.values(redes).every(u => safeUrl(u)==="#")) all(".join").forEach(e => e.hidden = true);
 
 let tt;
 const avisar = t => { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(()=>e.classList.remove("on"), 1800); };
@@ -436,7 +441,7 @@ function ir(k){
   if (k==="inicio") { st.soFav=false; st.q=""; $("q").value=""; render(); scrollTo({top:0}); }
   if (k==="buscar") { scrollTo({top:0}); $("q").focus(); }
   if (k==="favoritos") { st.soFav=true; render(); scrollTo({top:0}); }
-  if (k==="relampago") largo() ? $("relampago").scrollIntoView({block:"nearest"}) : abrir("Relâmpago", `<div class="box flash" style="margin-top:10px"><h2>Acaba em <span class="clock"><span class="hh">00</span><span class="mm">00</span><span class="ss">00</span></span></h2>${flashHTML()}</div>`);
+  if (k==="relampago") largo() ? $("relampago").scrollIntoView({block:"nearest"}) : abrir("Destaques do dia", `<div class="box flash" style="margin-top:10px"><h2>Renova em <span class="clock"><span class="hh">00</span><span class="mm">00</span><span class="ss">00</span></span></h2>${flashHTML()}</div>`);
   if (k==="cupons") largo() ? $("cupons").scrollIntoView({block:"nearest"}) : abrir("Cupons", cupHTML());
   marcarTab(k==="relampago"||k==="cupons" ? (largo() ? k : "inicio") : k);
   tick();
@@ -486,6 +491,7 @@ fetch("ofertas.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then
   if (!d?.ofertas?.length) return;
   OFERTAS = d.ofertas.filter(o => o && o.nome && o.preco > 0 && LOJA[o.loja]).map(o => ({...o, de: o.de > o.preco ? o.de : o.preco, hist: o.hist?.length ? o.hist : [o.preco], nota: o.nota || 0, vendidos: o.vendidos || 0}));
   $("nota").textContent = "Preços conferidos " + new Date(d.atualizado).toLocaleString("pt-BR", {dateStyle:"short", timeStyle:"short"}) + ". O valor final é o que aparece na loja.";
+  all("[data-s]").forEach(b => b.hidden = !OFERTAS.some(o => o.loja===b.dataset.s));
   lateral(); render();
 }).catch(() => {});
 
