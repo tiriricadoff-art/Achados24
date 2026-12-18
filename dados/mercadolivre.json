@@ -1,0 +1,15 @@
+[
+  {
+    "_ajuda": "Copie este bloco para cada produto do Mercado Livre. link = seu link de afiliado do painel (Gerar link). Apague este exemplo.",
+    "id": "ml-exemplo",
+    "nome": "Nome do produto",
+    "cat": "casa",
+    "preco": 279.9,
+    "de": 499,
+    "nota": 4.8,
+    "vendidos": 1000,
+    "img": "https://http2.mlstatic.com/....jpg",
+    "link": "https://mercadolivre.com/sec/....",
+    "ativo": false
+  }
+]

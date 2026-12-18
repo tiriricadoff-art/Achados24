@@ -1,0 +1,15 @@
+[
+  {
+    "_ajuda": "Copie este bloco para cada produto do Shopee. link = seu link de afiliado do app da Shopee (Afiliados > Obter link). Apague este exemplo.",
+    "id": "sp-exemplo",
+    "nome": "Nome do produto",
+    "cat": "casa",
+    "preco": 279.9,
+    "de": 499,
+    "nota": 4.8,
+    "vendidos": 1000,
+    "img": "https://down-br.img.susercontent.com/file/....jpg",
+    "link": "https://s.shopee.com.br/....",
+    "ativo": false
+  }
+]

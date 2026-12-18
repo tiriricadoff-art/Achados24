@@ -1,0 +1,11 @@
+{
+  "_ajuda": "Cada categoria tem as palavras que o robô busca na Shopee. Troque à vontade.",
+  "porBusca": 12,
+  "categorias": {
+    "eletronicos": ["fone bluetooth", "smartwatch", "carregador turbo", "caixa de som bluetooth"],
+    "casa": ["air fryer", "organizador cozinha", "jogo de lençol", "aspirador"],
+    "moda": ["tênis masculino", "vestido feminino", "mochila notebook", "relógio feminino"],
+    "beleza": ["sérum vitamina c", "perfume importado", "kit maquiagem", "skincare"],
+    "esporte": ["garrafa térmica", "halteres", "legging academia", "tapete yoga"]
+  }
+}
